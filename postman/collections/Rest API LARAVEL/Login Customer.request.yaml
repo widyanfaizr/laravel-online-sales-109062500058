@@ -1,0 +1,24 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/v1/auth/login
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"flowirtz@gmail.com\",\r
+
+    \  \"password\": \"123456789\",\r
+
+    \  \"device_name\": \"postman-testing\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const json = pm.response.json();\r
+
+      pm.environment.set('customer_token', json.access_token);"
+    language: text/javascript
+order: 5000

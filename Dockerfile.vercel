@@ -1,3 +1,10 @@
+FROM node:20-alpine AS assets
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
 FROM composer:2 AS vendor
 WORKDIR /app
 COPY . .
@@ -17,6 +24,7 @@ RUN install-php-extensions \
 
 WORKDIR /app
 COPY --from=vendor /app /app
+COPY --from=assets /app/public/build /app/public/build
 COPY Caddyfile /etc/caddy/Caddyfile
 
 RUN mkdir -p \
